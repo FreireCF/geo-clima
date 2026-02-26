@@ -15,7 +15,6 @@ public class OpenWeatherService {
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
     public OpenWeatherResponse response(String place) throws IOException, InterruptedException {
-        var convertKtoC = new ConvertKevinToCelsius();
         var openWeatherApiKey = System.getenv("OPEN_WEATHER_API_KEY");
 
         var adress = "https://api.openweathermap.org/data/2.5/weather?q="+String.valueOf(place.replace(" ", "+"))+",BR&APPID="+openWeatherApiKey;
@@ -26,9 +25,6 @@ public class OpenWeatherService {
 
         //System.out.println(response.body());
         var openWeatherResponse = gson.fromJson(response.body(), OpenWeatherResponse.class);
-
-        System.out.printf("%.2f",convertKtoC.convert(openWeatherResponse.tempMax()));
-
         return openWeatherResponse;
     }
 }

@@ -1,12 +1,12 @@
 package br.com.geoclima.Models;
 
-import br.com.geoclima.Services.OpenWeatherService;
-import com.sun.tools.javac.Main;
+import br.com.geoclima.Calculations.ConvertKevinToCelsius;
 import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 public record OpenWeatherResponse(List<Weather> weather,Main main){
-        public String climaAtual() {
+
+    public String climaAtual() {
             return weather.get(0).main();
         }
 
@@ -39,4 +39,22 @@ public record OpenWeatherResponse(List<Weather> weather,Main main){
                 @SerializedName("temp_max")
                 double tempMax
         ) {}
+
+    @Override
+    public String toString(){
+        var convertKtoC = new ConvertKevinToCelsius();
+
+        var mensagem = """
+            Temperatura atual: %.2f°C
+            Sensação térmica: %.2f°C
+            Temperatura mínima: %.2f°C
+            Temperatura máxima: %.2f°C
+            """.formatted(
+                convertKtoC.convert(main.temp()),
+                convertKtoC.convert(main.tempMax()),
+                convertKtoC.convert(main.tempMin()),
+                convertKtoC.convert(main.feelsLike())
+        );
+        return "\n"+mensagem;
     }
+}
