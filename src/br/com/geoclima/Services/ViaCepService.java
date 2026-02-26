@@ -24,15 +24,4 @@ public class ViaCepService {
         var viaCepResponse = gson.fromJson(response.body(), ViaCepResponse.class);
         return viaCepResponse;
     }
-
-//    public ViaCepGetPlace getPlace(String cep) throws IOException, InterruptedException {
-//        var adress = "https://viacep.com.br/ws/" +cep+ "/json/";
-//        HttpClient client = HttpClient.newHttpClient();
-//        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(adress)).build();
-//        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-//
-//        //System.out.println(response.body());
-//        var viaCepGetPlace = gson.fromJson(response.body(), ViaCepGetPlace.class);
-//        return viaCepGetPlace;
-//    }
 }

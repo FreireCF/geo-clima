@@ -2,25 +2,24 @@ package br.com.geoclima.Models;
 
 public record ViaCepResponse(String logradouro, String bairro, String localidade, String uf){
     public String getPlace(){
-        var mensagem = localidade+","+uf;
+        var mensagem = localidade;
         return mensagem;
     }
 
     @Override
     public String toString(){
-        String result = "";
-
-        if(logradouro != null){
-            result += "\nLogradouro: "+logradouro;
-        }
-
-        if(bairro!=null){
-            result += "\nBairro: "+bairro;
-        }
+        var result = "";
 
         result+="\nCidade: "+localidade
                 +"\nEstado: "+uf;
 
+        if(!logradouro.isEmpty()){
+            result += "\nLogradouro: "+logradouro;
+        }
+
+        if(!bairro.isEmpty()){
+            result += "\nBairro: "+bairro;
+        }
         return result;
     }
 }
